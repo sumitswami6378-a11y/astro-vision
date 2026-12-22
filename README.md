@@ -237,7 +237,7 @@ This project is open source and available for learning and personal portfolio us
 
 ## 👤 Author
 
-**`<your-name>`**
+**`Sumit Kumar`**
 - GitHub: https://github.com/sumitswami6378-a11y
 - LinkedIn: www.linkedin.com/in/sumit-swami-52230841a
 
