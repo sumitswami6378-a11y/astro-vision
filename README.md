@@ -238,8 +238,8 @@ This project is open source and available for learning and personal portfolio us
 ## 👤 Author
 
 **`<your-name>`**
-- GitHub: [@<your-username>](https://github.com/<your-username>)
-- LinkedIn: [Add your LinkedIn URL]
+- GitHub: https://github.com/sumitswami6378-a11y
+- LinkedIn: www.linkedin.com/in/sumit-swami-52230841a
 
 ---
 
