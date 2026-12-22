@@ -1,0 +1,591 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(102, 62, 180, 0.25), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(55, 100, 220, 0.2), transparent 30%),
+    linear-gradient(135deg, #070714, #0d0b25, #080713);
+  overflow-x: hidden;
+}
+
+/* =========================
+   STARS
+========================= */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.25;
+  animation: starsMove 20s linear infinite;
+  z-index: -2;
+}
+
+.stars2 {
+  background-size: 130px 130px;
+  opacity: 0.15;
+  animation-duration: 35s;
+}
+
+.stars3 {
+  background-size: 200px 200px;
+  opacity: 0.1;
+  animation-duration: 50s;
+}
+
+@keyframes starsMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-80px);
+  }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  width: min(1200px, 92%);
+  margin: auto;
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #b88cff;
+  margin-right: 7px;
+}
+
+.status {
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #cfc9e9;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #61ff9a;
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 10px #61ff9a;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  width: min(1000px, 92%);
+  margin: auto;
+  text-align: center;
+  padding: 55px 0 30px;
+}
+
+.moon {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #d9d4ff 40%, #7f75b8);
+  color: #21183d;
+  box-shadow: 0 0 30px rgba(200, 190, 255, 0.5);
+  animation: moonFloat 4s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.small-heading {
+  margin-top: 30px;
+  color: #ad8cff;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin-top: 18px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  display: block;
+  background: linear-gradient(90deg, #ffffff, #a987ff, #e3d7ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text {
+  max-width: 650px;
+  margin: 25px auto 0;
+  color: #a9a5bc;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* =========================
+   ZODIAC RING
+========================= */
+
+.zodiac-ring {
+  width: 230px;
+  height: 230px;
+  margin: 45px auto 25px;
+  border: 1px solid rgba(180, 140, 255, 0.25);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: rotateRing 25s linear infinite;
+}
+
+.zodiac-ring::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border: 1px dashed rgba(180, 140, 255, 0.25);
+  border-radius: 50%;
+}
+
+.zodiac-ring span {
+  position: absolute;
+  font-size: 22px;
+}
+
+.zodiac-ring span:nth-child(1) { top: -10px; }
+.zodiac-ring span:nth-child(2) { top: 20px; right: 30px; }
+.zodiac-ring span:nth-child(3) { right: -8px; top: 95px; }
+.zodiac-ring span:nth-child(4) { right: 30px; bottom: 20px; }
+.zodiac-ring span:nth-child(5) { bottom: -10px; }
+.zodiac-ring span:nth-child(6) { bottom: 20px; left: 30px; }
+.zodiac-ring span:nth-child(7) { left: -8px; top: 95px; }
+.zodiac-ring span:nth-child(8) { top: 20px; left: 30px; }
+.zodiac-ring span:nth-child(9) { top: 40px; left: 85px; }
+.zodiac-ring span:nth-child(10) { bottom: 40px; right: 85px; }
+.zodiac-ring span:nth-child(11) { top: 40px; right: 85px; }
+.zodiac-ring span:nth-child(12) { bottom: 40px; left: 85px; }
+
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quote {
+  color: #77728d;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* =========================
+   FORM SECTION
+========================= */
+
+.form-section {
+  width: min(650px, 92%);
+  margin: 50px auto 100px;
+}
+
+.form-card {
+  padding: 40px;
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.card-small {
+  color: #a886ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.card-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+.sparkle {
+  font-size: 35px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.input-group {
+  margin-bottom: 22px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #aaa5ba;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.input-group input {
+  width: 100%;
+  height: 54px;
+  padding: 0 17px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.input-group input::placeholder {
+  color: #686477;
+}
+
+.input-group input:focus {
+  border-color: #a67cff;
+  box-shadow: 0 0 0 3px rgba(166, 124, 255, 0.12);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+#insightBtn {
+  width: 100%;
+  height: 60px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(100deg, #6d42d8, #a46cff, #6e42d8);
+  background-size: 200%;
+  box-shadow: 0 10px 30px rgba(124, 75, 220, 0.35);
+  transition: 0.3s;
+}
+
+#insightBtn:hover {
+  transform: translateY(-3px);
+  background-position: right;
+  box-shadow: 0 15px 40px rgba(124, 75, 220, 0.5);
+}
+
+#insightBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.arrow {
+  font-size: 22px;
+}
+
+/* =========================
+   RESULTS
+========================= */
+
+.result-section {
+  width: min(1100px, 92%);
+  margin: 0 auto 100px;
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.result-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 5vw, 50px);
+  margin: 12px 0 20px;
+}
+
+.zodiac-badge {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 50px;
+  background: rgba(166, 124, 255, 0.12);
+  border: 1px solid rgba(166, 124, 255, 0.3);
+  color: #c7adff;
+}
+
+/* =========================
+   INSIGHT GRID
+========================= */
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.insight-card {
+  min-height: 170px;
+  padding: 25px;
+  display: flex;
+  gap: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(15px);
+  transition: 0.3s;
+}
+
+.insight-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(174, 136, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.insight-card:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+.icon {
+  min-width: 52px;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  background: rgba(166, 124, 255, 0.12);
+  font-size: 24px;
+}
+
+.insight-card h3 {
+  margin-bottom: 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+}
+
+.insight-card p {
+  color: #aaa5b7;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* =========================
+   LUCKY
+========================= */
+
+.lucky-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.lucky-card {
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(166, 124, 255, 0.13),
+    rgba(255, 255, 255, 0.04)
+  );
+  border: 1px solid rgba(166, 124, 255, 0.2);
+}
+
+.lucky-icon {
+  font-size: 32px;
+}
+
+.lucky-card p {
+  color: #888398;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.lucky-card h3 {
+  margin-top: 5px;
+  font-size: 21px;
+}
+
+/* =========================
+   NEW READING
+========================= */
+
+.new-reading {
+  display: block;
+  margin: 35px auto 0;
+  padding: 14px 25px;
+  background: transparent;
+  color: #c1a8ff;
+  border: 1px solid rgba(166, 124, 255, 0.35);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.new-reading:hover {
+  background: rgba(166, 124, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 35px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #706b7f;
+}
+
+footer p {
+  color: #a987ff;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+footer span {
+  font-size: 12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+  .header {
+    padding: 20px 0;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 35px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .form-card {
+    padding: 25px 20px;
+  }
+
+  .card-heading h2 {
+    font-size: 24px;
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .lucky-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 450px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-text {
+    font-size: 13px;
+  }
+
+  .zodiac-ring {
+    width: 190px;
+    height: 190px;
+  }
+
+  .zodiac-ring::before {
+    width: 130px;
+    height: 130px;
+  }
+}
